@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kuwait Visa Portal — UI Demo</title>
+    <meta
+      name="description"
+      content="Responsive HTML5, CSS3, and vanilla JavaScript frontend recreation of the Ministry of Labor and Skills visa portal layout with a local six-digit OTP demonstration interface."
+    />
+    <meta property="og:title" content="Kuwait Visa Portal — UI Demo" />
+    <meta
+      property="og:description"
+      content="Responsive HTML5, CSS3, and vanilla JavaScript frontend recreation with a local six-digit OTP demonstration interface."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts: Public Sans (institutional UI), Plus Jakarta Sans (headings), Noto Sans Ethiopic (Amharic), JetBrains Mono (OTP digits) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preload" as="image" href="./assets/hero-1.jpg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#home" class="brand-link" aria-label="Ministry of Labor and Skills — Frontend Demonstration Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path>
+              <path d="M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path>
+              <path d="M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Ministry of Labor and Skills</span>
+            <span class="brand-subtitle">Frontend Design Demonstration</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#administration" class="nav-link">Administration</a></li>
+            <li><a href="#information" class="nav-link">Information</a></li>
+            <li><a href="#media" class="nav-link">Media</a></li>
+          </ul>
+        </nav>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="#administration" class="mobile-nav-link">Administration</a></li>
+          <li><a href="#information" class="mobile-nav-link">Information</a></li>
+          <li><a href="#media" class="mobile-nav-link">Media</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content">
+      <!-- 1. Hero Carousel Section -->
+      <section id="home" class="hero-carousel" aria-roledescription="carousel" aria-label="Portal highlights">
+        <div class="carousel-track" id="hero-carousel">
+          <!-- Slide 1 -->
+          <div class="carousel-slide active" aria-hidden="false">
+            <img
+              src="./assets/hero-1.jpg"
+              alt="Modern Kuwait City waterfront skyline at morning golden hour"
+              class="slide-image"
+              referrerpolicy="no-referrer"
+            />
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-slide" aria-hidden="true">
+            <img
+              src="./assets/hero-2.jpg"
+              alt="Sunlit international diplomatic conference hall and atrium"
+              class="slide-image"
+              referrerpolicy="no-referrer"
+            />
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-slide" aria-hidden="true">
+            <img
+              src="./assets/hero-3.jpg"
+              alt="Bilateral economic and labor cooperation symposium auditorium"
+              class="slide-image"
+              referrerpolicy="no-referrer"
+            />
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+
+          <!-- Slide 4: Architectural Vector Panel -->
+          <div class="carousel-slide slide-graphic-blue" aria-hidden="true">
+            <svg class="slide-pattern" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <pattern id="grid-lines" width="64" height="64" patternUnits="userSpaceOnUse">
+                  <path d="M 64 0 L 0 0 0 64" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="1440" height="500" fill="url(#grid-lines)" />
+              <circle cx="1160" cy="240" r="210" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+              <circle cx="1160" cy="240" r="145" fill="none" stroke="rgba(201,168,76,0.28)" stroke-width="1.5" />
+              <circle cx="1160" cy="240" r="82" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+              <path d="M740 500 L1440 120 L1440 500 Z" fill="rgba(11,42,107,0.45)" />
+            </svg>
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+
+          <!-- Slide 5: Geometric Horizon Panel -->
+          <div class="carousel-slide slide-graphic-navy" aria-hidden="true">
+            <svg class="slide-pattern" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M0 390 Q360 280 720 350 T1440 260 L1440 500 L0 500 Z" fill="rgba(30,64,175,0.35)" />
+              <path d="M0 430 Q420 330 880 400 T1440 315 L1440 500 L0 500 Z" fill="rgba(15,23,42,0.42)" />
+              <g stroke="rgba(255,255,255,0.09)" stroke-width="1">
+                <line x1="880" y1="0" x2="1120" y2="500" />
+                <line x1="1010" y1="0" x2="1250" y2="500" />
+                <line x1="1140" y1="0" x2="1380" y2="500" />
+              </g>
+              <circle cx="1090" cy="185" r="98" fill="none" stroke="rgba(232,201,110,0.22)" stroke-width="1.5" />
+            </svg>
+            <div class="slide-scrim" aria-hidden="true"></div>
+          </div>
+
+          <!-- Chevron Controls -->
+          <button
+            id="btn-prev-slide"
+            type="button"
+            class="carousel-btn carousel-btn-prev"
+            aria-label="Previous slide"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+
+          <button
+            id="btn-next-slide"
+            type="button"
+            class="carousel-btn carousel-btn-next"
+            aria-label="Next slide"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+
+          <!-- Glassmorphism Text Card -->
+          <div class="container hero-overlay">
+            <div class="hero-card">
+              <p class="hero-kicker">Interactive Frontend Demonstration · Non-Official Sample</p>
+              <h1 class="hero-title">Ministry of Labor and Skills</h1>
+              <p class="hero-title-am" lang="am">የሠራተኛ እና ክህሎት ሚኒስቴር</p>
+              <p id="hero-caption-en" class="hero-caption-en">International Mobility &amp; Workforce Overview</p>
+              <p id="hero-caption-am" class="hero-caption-am" lang="am">የዓለም አቀፍ የሥራ እንቅስቃሴና የሰው ኃይል አጠቃላይ እይታ</p>
+              <a href="#about" class="btn-primary hero-cta">
+                Read More
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Slide Indicator Dots -->
+          <div class="carousel-dots" role="tablist" aria-label="Select slide">
+            <button type="button" class="carousel-dot active" role="tab" aria-selected="true" aria-label="Go to slide 1"></button>
+            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Go to slide 2"></button>
+            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Go to slide 3"></button>
+            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Go to slide 4"></button>
+            <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Go to slide 5"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. OTP Number Demonstration Section -->
+      <section class="section-gray" id="information" aria-labelledby="otp-heading">
+        <div class="container">
+          <div class="otp-card">
+            <p class="otp-demo-label">Demonstration Only · Local Client-Side Validation</p>
+            <h2 id="otp-heading" class="otp-title">OTP Number</h2>
+            <p class="otp-subtitle">
+              Enter any 6-digit numeric code to test the demonstration validation interface.
+              No passport details are collected, and no real visa records are checked or stored.
+            </p>
+
+            <form id="otp-form" class="otp-form" novalidate>
+              <fieldset class="otp-fieldset">
+                <legend class="sr-only">Six-digit demonstration OTP code</legend>
+                <div class="otp-digits" id="otp-digits">
+                  <input type="text" class="otp-digit" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 1 of 6" autocomplete="off" data-index="0" />
+                  <input type="text" class="otp-digit" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 2 of 6" autocomplete="off" data-index="1" />
+                  <input type="text" class="otp-digit" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 3 of 6" autocomplete="off" data-index="2" />
+                  <input type="text" class="otp-digit" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 4 of 6" autocomplete="off" data-index="3" />
+                  <input type="text" class="otp-digit" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 5 of 6" autocomplete="off" data-index="4" />
+                  <input type="text" class="otp-digit" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 6 of 6" autocomplete="off" data-index="5" />
+                </div>
+              </fieldset>
+
+              <p id="otp-feedback" class="otp-feedback" role="alert" aria-live="polite" hidden></p>
+
+              <div class="otp-actions">
+                <button id="otp-submit-btn" type="submit" class="btn-primary otp-submit">
+                  <span class="btn-label">Submit Demo Code</span>
+                  <span class="spinner" aria-hidden="true" hidden></span>
+                </button>
+                <button id="otp-clear-btn" type="button" class="btn-secondary otp-clear">
+                  Clear
+                </button>
+              </div>
+            </form>
+
+            <p class="otp-helper">
+              Try sample code <button type="button" id="fill-demo-code" class="text-action-link">123456</button> to preview the fictional result card, or enter any other 6 digits to view the validation error state.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Latest News / Media Section -->
+      <section class="section-white" id="media" aria-labelledby="news-heading">
+        <div class="container container-narrow">
+          <div class="section-header">
+            <h2 id="news-heading" class="section-title">Latest News</h2>
+            <p class="section-subtitle">Recent updates, announcements, and press releases.</p>
+          </div>
+
+          <div class="news-timeline">
+            <div class="news-timeline-line" aria-hidden="true"></div>
+
+            <ul class="news-list">
+              <!-- News 1 (Left) -->
+              <li class="news-item news-item-left">
+                <span class="news-dot" aria-hidden="true"></span>
+                <div class="news-card-slot">
+                  <article class="news-card" tabindex="0" role="button" data-news-id="0" aria-label="Read summary: New National Skills Program Launched">
+                    <div class="news-image-wrap">
+                      <img
+                        src="./assets/news-1.jpg"
+                        alt="Trainees collaborating at engineering workbenches in a modern skills center"
+                        class="news-image"
+                        referrerpolicy="no-referrer"
+                      />
+                    </div>
+                    <div class="news-overlay">
+                      <time class="news-date" datetime="2026-06-24">June 24, 2026</time>
+                      <h3 class="news-title">New National Skills Program Launched</h3>
+                    </div>
+                  </article>
+                </div>
+              </li>
+
+              <!-- News 2 (Right) -->
+              <li class="news-item news-item-right">
+                <span class="news-dot" aria-hidden="true"></span>
+                <div class="news-card-slot">
+                  <article class="news-card" tabindex="0" role="button" data-news-id="1" aria-label="Read summary: Labor Rights Reform Signed Into Law">
+                    <div class="news-image-wrap">
+                      <img
+                        src="./assets/news-2.jpg"
+                        alt="Policy folders and signing table inside a sunlit civic council chamber"
+                        class="news-image"
+                        referrerpolicy="no-referrer"
+                      />
+                    </div>
+                    <div class="news-overlay">
+                      <time class="news-date" datetime="2026-05-12">May 12, 2026</time>
+                      <h3 class="news-title">Labor Rights Reform Signed Into Law</h3>
+                    </div>
+                  </article>
+                </div>
+              </li>
+
+              <!-- News 3 (Left) -->
+              <li class="news-item news-item-left">
+                <span class="news-dot" aria-hidden="true"></span>
+                <div class="news-card-slot">
+                  <article class="news-card" tabindex="0" role="button" data-news-id="2" aria-label="Read summary: Nationwide Youth Employment Drive">
+                    <div class="news-image-wrap">
+                      <img
+                        src="./assets/news-3.jpg"
+                        alt="Young professionals attending a modern career and skills exhibition hall"
+                        class="news-image"
+                        referrerpolicy="no-referrer"
+                      />
+                    </div>
+                    <div class="news-overlay">
+                      <time class="news-date" datetime="2026-04-03">April 3, 2026</time>
+                      <h3 class="news-title">Nationwide Youth Employment Drive</h3>
+                    </div>
+                  </article>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Visa Instructions Section -->
+      <section class="section-gray" id="about" aria-labelledby="visa-heading">
+        <div class="container container-narrow">
+          <div class="section-header">
+            <h2 id="visa-heading" class="section-title">Visa Instructions</h2>
+            <p class="section-subtitle">Single Visit · Multiple Visit</p>
+          </div>
+
+          <div class="visa-grid">
+            <article class="visa-card">
+              <h3 class="visa-card-title">Tourism Visa</h3>
+              <ul class="visa-details-list">
+                <li><strong>Passport validity:</strong> No less than 6 months</li>
+                <li><strong>Entry permit validity:</strong> 30 days from the date of issuance</li>
+                <li><strong>Stay duration:</strong> No more than 90 days from the date of entry</li>
+                <li><strong>Number of entries:</strong> Single entry</li>
+                <li><strong>Prohibition:</strong> The visa holder is prohibited from working</li>
+              </ul>
+            </article>
+
+            <article class="visa-card">
+              <h3 class="visa-card-title">Family Visit Visa</h3>
+              <ul class="visa-details-list">
+                <li><strong>Passport validity:</strong> No less than 6 months</li>
+                <li><strong>Entry permit validity:</strong> 30 days from the date of issuance</li>
+                <li><strong>Stay duration:</strong> No more than 90 days from the date of entry</li>
+                <li><strong>Number of entries:</strong> Single entry</li>
+                <li><strong>Prohibition:</strong> The visa holder is prohibited from working</li>
+              </ul>
+            </article>
+
+            <article class="visa-card">
+              <h3 class="visa-card-title">Government Visa</h3>
+              <ul class="visa-details-list">
+                <li><strong>Passport validity:</strong> No less than 6 months</li>
+                <li><strong>Entry permit validity:</strong> 30 days from the date of issuance</li>
+                <li><strong>Stay duration:</strong> No more than 90 days from the date of entry</li>
+                <li><strong>Number of entries:</strong> Single entry</li>
+                <li><strong>Prohibition:</strong> The visa holder is prohibited from working</li>
+              </ul>
+            </article>
+
+            <article class="visa-card">
+              <h3 class="visa-card-title">Business Visa</h3>
+              <ul class="visa-details-list">
+                <li><strong>Passport validity:</strong> No less than 6 months</li>
+                <li><strong>Entry permit validity:</strong> 30 days from the date of issuance</li>
+                <li><strong>Stay duration:</strong> No more than 30 days from the date of entry</li>
+                <li><strong>Number of entries:</strong> Single entry</li>
+                <li><strong>Prohibition:</strong> The visa holder is prohibited from working</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Visa Application Process Section -->
+      <section class="section-white" id="administration" aria-labelledby="process-heading">
+        <div class="container container-narrow">
+          <div class="section-header">
+            <h2 id="process-heading" class="section-title">Visa Application Process</h2>
+          </div>
+
+          <div class="process-grid">
+            <article class="process-card">
+              <div class="process-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" x2="8" y1="13" y2="13"></line>
+                  <line x1="16" x2="8" y1="17" y2="17"></line>
+                </svg>
+              </div>
+              <h3 class="process-title">Submit Application</h3>
+              <p class="process-desc">Fill out the visa form and provide your passport information.</p>
+              <span class="process-arrow" aria-hidden="true">→</span>
+            </article>
+
+            <article class="process-card">
+              <div class="process-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </div>
+              <h3 class="process-title">Application Review</h3>
+              <p class="process-desc">The Ministry of Interior reviews and verifies your details.</p>
+              <span class="process-arrow" aria-hidden="true">→</span>
+            </article>
+
+            <article class="process-card">
+              <div class="process-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3 class="process-title">Visa Approval</h3>
+              <p class="process-desc">Your visa will be issued after successful verification.</p>
+              <span class="process-arrow" aria-hidden="true">→</span>
+            </article>
+
+            <article class="process-card">
+              <div class="process-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+                </svg>
+              </div>
+              <h3 class="process-title">Travel to Kuwait</h3>
+              <p class="process-desc">Present your visa and passport at the entry checkpoint.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Visa Processing Timeline Section -->
+      <section class="section-navy" aria-labelledby="timeline-heading">
+        <div class="container container-narrow">
+          <h2 id="timeline-heading" class="section-title section-title-light">Visa Processing Timeline</h2>
+
+          <div class="proc-timeline">
+            <div class="proc-timeline-line" aria-hidden="true"></div>
+
+            <ul class="proc-timeline-list">
+              <li class="proc-item proc-item-left">
+                <span class="proc-dot" aria-hidden="true"></span>
+                <div class="proc-content">
+                  <div class="proc-heading-row">
+                    <svg class="proc-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    <h3 class="proc-stage-title">Application Submitted</h3>
+                  </div>
+                  <p class="proc-stage-desc">Your visa application has been received.</p>
+                </div>
+              </li>
+
+              <li class="proc-item proc-item-right">
+                <span class="proc-dot" aria-hidden="true"></span>
+                <div class="proc-content">
+                  <div class="proc-heading-row">
+                    <svg class="proc-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <h3 class="proc-stage-title">Document Verification</h3>
+                  </div>
+                  <p class="proc-stage-desc">Documents are reviewed by the authorities.</p>
+                </div>
+              </li>
+
+              <li class="proc-item proc-item-left">
+                <span class="proc-dot" aria-hidden="true"></span>
+                <div class="proc-content">
+                  <div class="proc-heading-row">
+                    <svg class="proc-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <h3 class="proc-stage-title">Processing</h3>
+                  </div>
+                  <p class="proc-stage-desc">Your visa is currently under processing.</p>
+                </div>
+              </li>
+
+              <li class="proc-item proc-item-right">
+                <span class="proc-dot" aria-hidden="true"></span>
+                <div class="proc-content">
+                  <div class="proc-heading-row">
+                    <svg class="proc-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <h3 class="proc-stage-title">Visa Approved</h3>
+                  </div>
+                  <p class="proc-stage-desc">Your visa has been approved successfully.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Executive Quote / Testimonial Block -->
+      <section class="section-quote" aria-label="Executive statement">
+        <div class="container container-quote">
+          <figure class="quote-card">
+            <blockquote class="quote-text">
+              “Kuwait's workforce continues to expand with opportunities that support economic
+              growth and future development. The Hospitality and Service sector plays a vital role
+              in strengthening the country's labor capacity, and we are committed to welcoming
+              skilled employees who contribute to our national vision. We remain confident that your
+              expertise will add value to the workplace and support ongoing progress.”
+            </blockquote>
+            <figcaption class="quote-author">
+              <p class="quote-name">Ahmed Al-Faisal</p>
+              <p class="quote-role">CEO</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 8. Feature / Resources Cards -->
+      <section class="section-features" aria-label="Additional resources">
+        <div class="container container-narrow">
+          <div class="features-grid">
+            <a href="#about" class="feature-card" data-resource-id="0">
+              <div>
+                <h3 class="feature-title">Making a positive difference</h3>
+                <p class="feature-desc">
+                  We are committed to finding new ways of operating more sustainably while supplying
+                  products essential for the global transition to a more sustainable future.
+                </p>
+              </div>
+              <span class="feature-link">
+                Learn more
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </a>
+
+            <a href="#about" class="feature-card" data-resource-id="1">
+              <div>
+                <h3 class="feature-title">Over 135 years of resources</h3>
+                <p class="feature-desc">
+                  Since 1885, we've played an essential role in improving living standards and
+                  facilitating economic growth. Learn more about our history.
+                </p>
+              </div>
+              <span class="feature-link">
+                Learn more
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </a>
+
+            <a href="#about" class="feature-card" data-resource-id="2">
+              <div>
+                <h3 class="feature-title">Delivering for shareholders</h3>
+                <p class="feature-desc">
+                  Over the last 12 months our teams have delivered strong and, in some cases, record
+                  production. Learn more about our performance.
+                </p>
+              </div>
+              <span class="feature-link">
+                Learn more
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. CTA Banner Section -->
+      <section class="section-cta" aria-labelledby="cta-heading">
+        <div class="container container-narrow">
+          <div class="cta-banner">
+            <div>
+              <h2 id="cta-heading" class="cta-title">Join Us Today</h2>
+              <p class="cta-desc">Partner with us to shape the future workforce of our nation.</p>
+            </div>
+            <button id="contact-open-btn" type="button" class="btn-primary cta-btn">
+              Contact Us
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Demonstration Notice Strip -->
+      <section class="demo-strip" aria-label="Demonstration notice">
+        <div class="container container-narrow demo-strip-inner">
+          <p class="demo-strip-title">Frontend Design Demonstration — Not an Official Government Service</p>
+          <p class="demo-strip-text">
+            This standalone HTML, CSS, and JavaScript page recreates the portal layout solely for
+            interface design reference and testing. It does not connect to any ministry database,
+            collect personal passport details, or verify real visa records.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <!-- Brand Column -->
+          <div>
+            <div class="footer-brand">
+              <span class="footer-brand-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path>
+                  <path d="M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path>
+                  <path d="M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path>
+                </svg>
+              </span>
+              <span class="footer-brand-title">Ministry of Labor and Skills</span>
+            </div>
+            <p class="footer-about">
+              Empowering the workforce through skills development, fair labor practices, and
+              inclusive economic opportunity for every citizen.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="footer-heading">Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#administration">Administration</a></li>
+              <li><a href="#information">Information</a></li>
+              <li><a href="#media">Media</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info (Sample placeholders) -->
+          <div>
+            <h3 class="footer-heading">Contact Info</h3>
+            <ul class="footer-contact">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path>
+                </svg>
+                <span>+251 11 000 0000 (Sample)</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                </svg>
+                <span>demo@example.invalid</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Government Ave, Capital City</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="social-row">
+            <button type="button" class="social-btn" data-social="Twitter" aria-label="Twitter (demo link)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+              </svg>
+            </button>
+            <button type="button" class="social-btn" data-social="Facebook" aria-label="Facebook (demo link)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </button>
+            <button type="button" class="social-btn" data-social="YouTube" aria-label="YouTube (demo link)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+                <path d="m10 15 5-3-5-3z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== MODAL DIALOG ==================== -->
+    <div id="portal-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-container" id="modal-container">
+        <div class="modal-header">
+          <h3 id="modal-title" class="modal-title">Details</h3>
+          <button id="modal-close-btn" type="button" class="modal-close-btn" aria-label="Close dialog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-notice" class="toast-notice" role="status" aria-live="polite" hidden></div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

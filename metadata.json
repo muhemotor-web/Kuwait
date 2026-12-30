@@ -1,0 +1,6 @@
+{
+  "name": "Kuwait Visa Portal — UI Demo",
+  "description": "Responsive HTML5, CSS3, and vanilla JavaScript frontend recreation of the Ministry of Labor and Skills visa portal layout with a local six-digit OTP demonstration interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
