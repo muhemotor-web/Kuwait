@@ -71,7 +71,6 @@
     },
   ];
 
-  const DEMO_VALID_CODE = '123456';
 
   /* --------------------------------------------------------------------------
    * 2. Mobile Navigation Drawer
@@ -280,7 +279,6 @@
   const otpFeedback = document.getElementById('otp-feedback');
   const otpSubmitBtn = document.getElementById('otp-submit-btn');
   const otpClearBtn = document.getElementById('otp-clear-btn');
-  const fillDemoBtn = document.getElementById('fill-demo-code');
 
   function getOtpCode() {
     return otpInputs.map((input) => input.value).join('');
@@ -374,20 +372,50 @@
     input.addEventListener('focus', () => input.select());
   });
 
+  function isSafeApplicantImageUrl(url) {
+    if (typeof url !== 'string' || !url.trim()) return false;
+    const trimmed = url.trim();
+    if (trimmed.startsWith('/api/')) return true;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    } catch {
+      return false;
+    }
+  }
+
+  function formatApplicantDate(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleDateString(undefined, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+  }
+
+  function getStatusBadgeClass(status) {
+    switch (status) {
+      case 'Approved':
+        return 'status-badge status-approved';
+      case 'Rejected':
+        return 'status-badge status-rejected';
+      case 'Under Review':
+        return 'status-badge status-review';
+      case 'Pending':
+        return 'status-badge status-pending';
+      default:
+        return 'status-badge status-processing';
+    }
+  }
+
   if (otpClearBtn) {
     otpClearBtn.addEventListener('click', () => clearOtpInputs(true));
   }
 
-  if (fillDemoBtn) {
-    fillDemoBtn.addEventListener('click', () => {
-      fillCode(DEMO_VALID_CODE);
-      otpInputs[otpInputs.length - 1].focus();
-      showToast('Sample demonstration code 123456 filled.');
-    });
-  }
-
   if (otpForm) {
-    otpForm.addEventListener('submit', (event) => {
+    otpForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       clearOtpFeedback();
 
@@ -395,7 +423,7 @@
       if (!/^\d{6}$/.test(code)) {
         setOtpFeedback(
           'error',
-          'Please enter all 6 numeric digits (0–9) to run the local demonstration check.'
+          'Please enter all 6 numeric digits (0–9) to check your applicant record.'
         );
         const firstEmpty = otpInputs.find((input) => !/^\d$/.test(input.value));
         if (firstEmpty) firstEmpty.focus();
@@ -405,61 +433,107 @@
       const btnLabel = otpSubmitBtn ? otpSubmitBtn.querySelector('.btn-label') : null;
       const spinner = otpSubmitBtn ? otpSubmitBtn.querySelector('.spinner') : null;
       if (otpSubmitBtn) otpSubmitBtn.disabled = true;
-      if (btnLabel) btnLabel.textContent = 'Checking Demo…';
+      if (btnLabel) btnLabel.textContent = 'Checking…';
       if (spinner) spinner.hidden = false;
 
-      window.setTimeout(() => {
-        if (otpSubmitBtn) otpSubmitBtn.disabled = false;
-        if (btnLabel) btnLabel.textContent = 'Submit Demo Code';
-        if (spinner) spinner.hidden = true;
+      try {
+        const response = await fetch('/api/otp/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ otp: code }),
+        });
 
-        if (code === DEMO_VALID_CODE) {
-          setOtpFeedback(
-            'success',
-            'Demo format matched (123456). Opening fictional preview record — not a real visa.'
-          );
-          openModal('Sample Result Preview (Demonstration Only)', (body) => {
-            const banner = document.createElement('div');
-            banner.className = 'demo-result-banner';
-            banner.textContent =
-              'FICTIONAL DEMONSTRATION RECORD — NOT AN OFFICIAL OR REAL VISA DOCUMENT.';
+        let payload = {};
+        try {
+          payload = await response.json();
+        } catch {
+          payload = {};
+        }
 
-            const grid = document.createElement('div');
-            grid.className = 'demo-record-grid';
-            const fields = [
-              ['Demo Code Entered', DEMO_VALID_CODE],
-              ['Preview Status', 'Approved (Sample UI)'],
-              ['Visa Category', 'Sample Tourism Category'],
-              ['Entry Allowance', 'Single Entry (Demo)'],
-              ['Reference ID', 'DEMO-0000-0000'],
-              ['Verification Source', 'Local JavaScript Mock'],
-            ];
-            fields.forEach(([label, val]) => {
-              const cell = document.createElement('div');
-              cell.className = 'demo-record-field';
-              const s = document.createElement('span');
-              s.textContent = label;
-              const st = document.createElement('strong');
-              st.textContent = val;
-              cell.append(s, st);
-              grid.appendChild(cell);
-            });
-
-            const note = document.createElement('p');
-            note.className = 'demo-record-note';
-            note.textContent =
-              'This modal demonstrates how a response card appears after entering a 6-digit code. No personal or passport data is collected, transmitted, or checked against any government service.';
-
-            body.append(banner, grid, note);
-          });
-        } else {
+        if (!response.ok || !payload.found || !payload.applicant) {
           otpInputs.forEach((input) => input.classList.add('is-error'));
           setOtpFeedback(
             'error',
-            `Code "${code}" does not match the local demo sample. Enter 123456 to preview the sample result card.`
+            payload.error || 'No applicant record matches this 6-digit OTP code.'
           );
+          return;
         }
-      }, 450);
+
+        const applicant = payload.applicant;
+        setOtpFeedback(
+          'success',
+          `Applicant record found for ${applicant.fullName}.`
+        );
+
+        openModal('Visa Applicant Information', (body) => {
+          const card = document.createElement('div');
+          card.className = 'applicant-result-card';
+
+          const topBanner = document.createElement('div');
+          topBanner.className = 'applicant-result-top';
+          const titleWrap = document.createElement('div');
+          const nameHeading = document.createElement('p');
+          nameHeading.className = 'applicant-result-name';
+          nameHeading.textContent = applicant.fullName;
+          const otpLine = document.createElement('p');
+          otpLine.className = 'applicant-result-sub';
+          otpLine.textContent = `OTP Code: ${applicant.otpCode}`;
+          titleWrap.append(nameHeading, otpLine);
+
+          const statusBadge = document.createElement('span');
+          statusBadge.className = getStatusBadgeClass(applicant.status);
+          statusBadge.textContent = applicant.status;
+          topBanner.append(titleWrap, statusBadge);
+          card.appendChild(topBanner);
+
+          if (applicant.idPictureUrl && isSafeApplicantImageUrl(applicant.idPictureUrl)) {
+            const photoWrap = document.createElement('div');
+            photoWrap.className = 'applicant-result-photo-wrap';
+            const img = document.createElement('img');
+            img.src = applicant.idPictureUrl;
+            img.alt = `${applicant.fullName} ID picture`;
+            img.className = 'applicant-result-photo';
+            photoWrap.appendChild(img);
+            card.appendChild(photoWrap);
+          }
+
+          const grid = document.createElement('div');
+          grid.className = 'demo-record-grid';
+          const fields = [
+            ['Full Name', applicant.fullName],
+            ['Age', String(applicant.age)],
+            ['Passport Number', applicant.passportNumber],
+            ['Status', applicant.status],
+            ['OTP Code', applicant.otpCode],
+            ['Date Recorded', formatApplicantDate(applicant.createdAt)],
+          ];
+          fields.forEach(([label, val]) => {
+            const cell = document.createElement('div');
+            cell.className = 'demo-record-field';
+            const s = document.createElement('span');
+            s.textContent = label;
+            const st = document.createElement('strong');
+            st.textContent = val;
+            if (label === 'OTP Code' || label === 'Passport Number') {
+              st.className = 'table-mono';
+            }
+            cell.append(s, st);
+            grid.appendChild(cell);
+          });
+
+          card.appendChild(grid);
+          body.appendChild(card);
+        });
+      } catch {
+        setOtpFeedback(
+          'error',
+          'Unable to verify your OTP right now. Please check your connection and try again.'
+        );
+      } finally {
+        if (otpSubmitBtn) otpSubmitBtn.disabled = false;
+        if (btnLabel) btnLabel.textContent = 'Submit OTP';
+        if (spinner) spinner.hidden = true;
+      }
     });
   }
 

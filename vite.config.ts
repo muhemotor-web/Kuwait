@@ -23,11 +23,13 @@ export default defineConfig(() => {
           if (fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          // Copy vanilla script.js so non-module <script src="./script.js" defer> works everywhere
-          const srcScript = path.resolve(__dirname, 'script.js');
-          const distScript = path.resolve(distDir, 'script.js');
-          if (fs.existsSync(srcScript)) {
-            fs.copyFileSync(srcScript, distScript);
+          // Copy vanilla script.js & admin.js so non-module scripts work everywhere
+          for (const scriptName of ['script.js', 'admin.js']) {
+            const srcScript = path.resolve(__dirname, scriptName);
+            const distScript = path.resolve(distDir, scriptName);
+            if (fs.existsSync(srcScript)) {
+              fs.copyFileSync(srcScript, distScript);
+            }
           }
           // Copy style.css so standalone dist keeps an editable stylesheet reference
           const srcStyle = path.resolve(__dirname, 'style.css');
@@ -38,6 +40,14 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          admin: path.resolve(__dirname, 'admin.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

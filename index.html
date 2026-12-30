@@ -55,6 +55,7 @@
             <li><a href="#administration" class="nav-link">Administration</a></li>
             <li><a href="#information" class="nav-link">Information</a></li>
             <li><a href="#media" class="nav-link">Media</a></li>
+            <li><a href="/admin" class="nav-link">Admin</a></li>
           </ul>
         </nav>
 
@@ -85,6 +86,7 @@
           <li><a href="#administration" class="mobile-nav-link">Administration</a></li>
           <li><a href="#information" class="mobile-nav-link">Information</a></li>
           <li><a href="#media" class="mobile-nav-link">Media</a></li>
+          <li><a href="/admin" class="mobile-nav-link">Admin</a></li>
         </ul>
       </nav>
     </header>
@@ -211,20 +213,19 @@
         </div>
       </section>
 
-      <!-- 2. OTP Number Demonstration Section -->
+      <!-- 2. OTP Number Lookup Section -->
       <section class="section-gray" id="information" aria-labelledby="otp-heading">
         <div class="container">
           <div class="otp-card">
-            <p class="otp-demo-label">Demonstration Only · Local Client-Side Validation</p>
+            <p class="otp-demo-label">Visa Applicant Lookup</p>
             <h2 id="otp-heading" class="otp-title">OTP Number</h2>
             <p class="otp-subtitle">
-              Enter any 6-digit numeric code to test the demonstration validation interface.
-              No passport details are collected, and no real visa records are checked or stored.
+              Enter your 6-digit OTP verification code provided by the administrator to view your visa applicant details and ID picture.
             </p>
 
             <form id="otp-form" class="otp-form" novalidate>
               <fieldset class="otp-fieldset">
-                <legend class="sr-only">Six-digit demonstration OTP code</legend>
+                <legend class="sr-only">Six-digit OTP verification code</legend>
                 <div class="otp-digits" id="otp-digits">
                   <input type="text" class="otp-digit" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 1 of 6" autocomplete="off" data-index="0" />
                   <input type="text" class="otp-digit" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 2 of 6" autocomplete="off" data-index="1" />
@@ -239,7 +240,7 @@
 
               <div class="otp-actions">
                 <button id="otp-submit-btn" type="submit" class="btn-primary otp-submit">
-                  <span class="btn-label">Submit Demo Code</span>
+                  <span class="btn-label">Submit OTP</span>
                   <span class="spinner" aria-hidden="true" hidden></span>
                 </button>
                 <button id="otp-clear-btn" type="button" class="btn-secondary otp-clear">
@@ -249,7 +250,7 @@
             </form>
 
             <p class="otp-helper">
-              Try sample code <button type="button" id="fill-demo-code" class="text-action-link">123456</button> to preview the fictional result card, or enter any other 6 digits to view the validation error state.
+              Administrator? <a href="/admin" class="text-action-link">Sign in to Admin Portal</a> to register applicants and generate OTP codes.
             </p>
           </div>
         </div>
@@ -614,13 +615,11 @@
       </section>
 
       <!-- 10. Demonstration Notice Strip -->
-      <section class="demo-strip" aria-label="Demonstration notice">
+      <section class="demo-strip" aria-label="Portal notice">
         <div class="container container-narrow demo-strip-inner">
-          <p class="demo-strip-title">Frontend Design Demonstration — Not an Official Government Service</p>
+          <p class="demo-strip-title">Portal Demonstration — Not an Official Government Service</p>
           <p class="demo-strip-text">
-            This standalone HTML, CSS, and JavaScript page recreates the portal layout solely for
-            interface design reference and testing. It does not connect to any ministry database,
-            collect personal passport details, or verify real visa records.
+            This application is an independent demonstration interface. Visa applicant records and 6-digit OTP verification codes shown here are managed solely by the site administrator and do not connect to any official government database.
           </p>
         </div>
       </section>
@@ -658,6 +657,7 @@
               <li><a href="#administration">Administration</a></li>
               <li><a href="#information">Information</a></li>
               <li><a href="#media">Media</a></li>
+              <li><a href="/admin">Admin Portal</a></li>
             </ul>
           </div>
 
